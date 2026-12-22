@@ -2,7 +2,8 @@
    Mix of two references:
    - basement.studio: absolute black, heavy tight Geist type, hairline grid cells, one indicator colour
    - ldd: broadsheet rules, dot-matrix numbers, one paper-coloured section
-   Pale yellow (#F9F6C3) is the only colour and only marks state (status, active nav, scroll progress, hover).
+   Pale yellow (#F9F6C3) is the accent and only marks state (status, active nav, scroll progress, hover).
+   While a project is on screen, the accent switches to that project's colour (see "Project colours").
 
    Page order follows what a client needs to know:
    who and what (hero) > proof (work) > who (about) > how to start (contact). */
@@ -61,6 +62,14 @@
 
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
+
+/* Project colours: for the project itself, its row in the overview, and (via main.js, data-project on <html>)
+   the nav, scroll progress and lightbox. All are at least 4.5:1 on black, because small text uses them. */
+[data-project="p-redbull"], #p-redbull, a[href="#p-redbull"] { --accent: #4d8dff; }                /* Red Bull blue */
+[data-project="p-niederberger"], #p-niederberger, a[href="#p-niederberger"] { --accent: #cba968; } /* gold of the anniversary design */
+[data-project="p-matchday"], #p-matchday, a[href="#p-matchday"] { --accent: #f2443c; }             /* matchday red */
+[data-project="p-leuchtturm"], #p-leuchtturm, a[href="#p-leuchtturm"] { --accent: #417baa; }       /* night-sea blue */
+[data-project="p-foto"], #p-foto, a[href="#p-foto"] { --accent: #ff9152; }                         /* darkroom safelight orange */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -182,6 +191,7 @@ ol, ul { list-style: none; }
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
+  transition: background-color .5s;
 }
 
 /* ---------- Hero ---------- */
@@ -386,7 +396,7 @@ ol, ul { list-style: none; }
   margin: -28px 0 0 -28px;
   border-radius: 50%;
   border: 1px solid var(--accent);
-  background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23f9f6c3'/%3E%3C/svg%3E") center / 26px no-repeat;
+  background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23ffffff'/%3E%3C/svg%3E") center / 26px no-repeat;
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   pointer-events: none;
@@ -394,6 +404,7 @@ ol, ul { list-style: none; }
 }
 .r-16x9 { aspect-ratio: 16 / 9; }
 .r-9x16 { aspect-ratio: 9 / 16; }
+.r-banner { aspect-ratio: 2400 / 496; }
 .r-4x5  { aspect-ratio: 4 / 5; }
 .r-3x2  { aspect-ratio: 3 / 2; }
 .r-2x3  { aspect-ratio: 2 / 3; }
