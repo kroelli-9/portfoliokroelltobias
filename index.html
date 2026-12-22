@@ -142,10 +142,9 @@
     } catch {}
   };
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const code = input.value.trim().toLowerCase();
-    if (!code) return;
+  const tryCode = async (value) => {
+    const code = value.trim().toLowerCase();
+    if (!code || button.disabled) return;
     button.disabled = true;
     msg.className = "gate__msg";
     msg.textContent = "Code wird geprüft …";
@@ -161,10 +160,29 @@
         : "Der Code stimmt nicht.";
       input.select();
     }
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    tryCode(input.value);
+  });
+
+  // Direct link: https://…/#code=<access code>. The part after # is never sent to the server,
+  // and it is removed from the address bar right away.
+  const codeFromLink = () => {
+    const m = location.hash.match(/^#code=(.+)$/);
+    if (!m) return "";
+    history.replaceState(null, "", location.pathname + location.search);
+    try { return decodeURIComponent(m[1]); } catch { return m[1]; }
+  };
+  window.addEventListener("hashchange", () => {
+    const code = codeFromLink();
+    if (code && !key) tryCode(code);
   });
 
   // Same browser tab: the code is remembered until the tab is closed
   (async () => {
+    const linkCode = codeFromLink();
     let saved = null;
     try { saved = sessionStorage.getItem(STORE); } catch {}
     if (!window.crypto?.subtle) {
@@ -173,6 +191,7 @@
       msg.textContent = "Dein Browser unterstützt die Entschlüsselung nicht. Bitte öffne die Seite über https:// in einem aktuellen Browser.";
       return;
     }
+    if (linkCode) { tryCode(linkCode); return; }
     if (!saved) { input.focus(); return; }
     try {
       key = await crypto.subtle.importKey("raw", Uint8Array.from(atob(saved), (c) => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]);
