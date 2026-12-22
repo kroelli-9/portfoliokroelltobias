@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#000000">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=df2291f003">
+  <link rel="stylesheet" href="styles.css?v=fcbfc323ad">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -27,7 +27,7 @@
     .gate__form .btn { min-height: 52px; }
     .gate__form .btn[disabled] { opacity: .5; cursor: progress; }
     .gate__msg { margin-top: 14px; min-height: 1.5em; font-size: 14px; color: var(--ash); }
-    .gate__msg.is-error { color: var(--accent); }
+    .gate__msg.is-error { color: var(--error); }
     .gate__msg:empty { visibility: hidden; }
     .gate.is-loading .gate__main { opacity: .4; }
   </style>
@@ -61,8 +61,8 @@
   // The key comes from the access code (PBKDF2-SHA256), so without the code the files stay unreadable.
   const SALT = "07868cef2ee097b836dc8751c2f95958";
   const ITER = 600000;
-  const ENTRY = "p/f11eee54ae7798ef.bin";
-  const MAIN_JS = "main.js?v=eff220f6ed";
+  const ENTRY = "p/e0d89a4943e49a40.bin";
+  const MAIN_JS = "main.js?v=88eb734a7b";
   const STORE = "portfolio-key";
 
   const gate = document.body;

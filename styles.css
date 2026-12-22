@@ -2,7 +2,7 @@
    Mix of two references:
    - basement.studio: absolute black, heavy tight Geist type, hairline grid cells, one indicator colour
    - ldd: broadsheet rules, dot-matrix numbers, one paper-coloured section
-   Pale yellow (#F9F6C3) is the accent and only marks state (status, active nav, scroll progress, hover).
+   White is the default accent and only marks state (active nav, scroll progress, hover).
    While a project is on screen, the accent switches to that project's colour (see "Project colours").
 
    Page order follows what a client needs to know:
@@ -51,7 +51,8 @@
   --steel: #454545;     /* button outlines, dim numbers */
   --paper: #fffcf0;     /* light section */
   --ink: #000310;
-  --accent: #f9f6c3;
+  --accent: #ffffff;
+  --error: #f2443c;
 
   --pad: clamp(16px, 2.4vw, 32px);
   /* Content never grows wider than 1680px, so nothing balloons on big monitors */
@@ -69,7 +70,7 @@
 [data-project="p-niederberger"], #p-niederberger, a[href="#p-niederberger"] { --accent: #cba968; } /* gold of the anniversary design */
 [data-project="p-matchday"], #p-matchday, a[href="#p-matchday"] { --accent: #f2443c; }             /* matchday red */
 [data-project="p-leuchtturm"], #p-leuchtturm, a[href="#p-leuchtturm"] { --accent: #417baa; }       /* night-sea blue */
-[data-project="p-foto"], #p-foto, a[href="#p-foto"] { --accent: #ff9152; }                         /* darkroom safelight orange */
+[data-project="p-foto"], #p-foto, a[href="#p-foto"] { --accent: #789a48; }                         /* green of the fir in the Krampus photo */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -146,7 +147,7 @@ ol, ul { list-style: none; }
 }
 .btn:hover { border-color: var(--chalk); }
 .btn--solid { background: var(--chalk); border-color: var(--chalk); color: var(--void); }
-.btn--solid:hover { background: var(--accent); border-color: var(--accent); }
+.btn--solid:hover { background: transparent; color: var(--chalk); }
 .btn--lg { padding: 16px 22px; font-size: clamp(15px, 1.3vw, 18px); }
 .btn--ink { margin-top: 32px; background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .btn--ink:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
@@ -171,9 +172,10 @@ ol, ul { list-style: none; }
 .nav__clock { color: var(--graphite); font-variant-numeric: tabular-nums; }
 @keyframes pulse { 50% { opacity: .35; } }
 .nav__links { justify-self: end; display: flex; align-items: center; gap: 24px; }
-.nav__links a { transition: color .2s, background-color .2s, border-color .2s; }
-.nav__links a:hover { color: var(--ash); }
-.nav__links a.is-active { color: var(--accent); }
+.nav__links a { color: var(--ash); transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s; }
+.nav__links a:hover { color: var(--chalk); }
+/* Colour alone is not enough while the accent is white, so the active link is underlined too */
+.nav__links a.is-active { color: var(--accent); box-shadow: 0 3px 0 -2px var(--accent); }
 .nav__links .nav__cta {
   padding: 7px 14px;
   background: var(--chalk);
@@ -181,7 +183,7 @@ ol, ul { list-style: none; }
   color: var(--void);
 }
 .nav__links .nav__cta:hover,
-.nav__links .nav__cta.is-active { background: var(--accent); border-color: var(--accent); color: var(--void); }
+.nav__links .nav__cta.is-active { background: transparent; color: var(--chalk); box-shadow: none; }
 .nav__toggle { display: none; }
 /* Scroll progress: an accent hairline that grows along the bottom edge of the nav */
 .nav__progress {
@@ -404,7 +406,6 @@ ol, ul { list-style: none; }
 }
 .r-16x9 { aspect-ratio: 16 / 9; }
 .r-9x16 { aspect-ratio: 9 / 16; }
-.r-banner { aspect-ratio: 2400 / 496; }
 .r-4x5  { aspect-ratio: 4 / 5; }
 .r-3x2  { aspect-ratio: 3 / 2; }
 .r-2x3  { aspect-ratio: 2 / 3; }
@@ -635,7 +636,10 @@ ol, ul { list-style: none; }
   }
   .nav__links .nav__cta,
   .nav__links .nav__cta:hover,
-  .nav__links .nav__cta.is-active { background: none; border-color: var(--carbon); color: var(--accent); }
+  .nav__links .nav__cta.is-active { background: none; border-color: var(--carbon); color: var(--chalk); }
+  /* Only the current section is marked: text and line in the accent colour */
+  .nav__links a.is-active,
+  .nav__links .nav__cta.is-active { color: var(--accent); border-color: var(--accent); box-shadow: none; }
   .nav.is-open .nav__links { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
   body.menu-open { overflow: hidden; }
 
@@ -710,5 +714,5 @@ ol, ul { list-style: none; }
   .lightbox__next { grid-column: 2; }
 }
 
-/* The pale accent disappears on the paper section, so focus rings there use ink */
+/* The white accent disappears on the paper section, so focus rings there use ink */
 .about :focus-visible { outline-color: var(--ink); }

@@ -28,7 +28,7 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll(".hero, #arbeiten, #ueber, #kontakt").forEach((s) => spy.observe(s));
 
-// Accent colour follows the project on screen (measured in the upper third, so short projects count too) and goes back to yellow outside the projects
+// Accent colour follows the project on screen (measured in the upper third, so short projects count too) and goes back to white outside the projects
 const accentObserver = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (!e.isIntersecting) continue;
