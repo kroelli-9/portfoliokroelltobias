@@ -1,6 +1,6 @@
 /* Tobias Kröll Portfolio
    Mix of two references:
-   - basement.studio: absolute black, heavy tight Geist type, hairline grid cells, one indicator colour
+   - basement.studio: near-black (soft anthracite), heavy tight Geist type, hairline grid cells, one indicator colour
    - ldd: broadsheet rules, dot-matrix numbers, one paper-coloured section
    White is the default accent and only marks state (active nav, scroll progress, hover).
    While a project is on screen, the accent switches to that project's colour (see "Project colours").
@@ -43,12 +43,12 @@
 }
 
 :root {
-  --void: #000000;
+  --void: #17191b;      /* soft anthracite, much darker than the CV */
   --chalk: #ffffff;
   --ash: #c4c4c4;       /* body copy */
-  --graphite: #808080;  /* labels, captions */
-  --carbon: #2b2b2b;    /* grid lines */
-  --steel: #454545;     /* button outlines, dim numbers */
+  --graphite: #8a8e91;  /* labels, captions */
+  --carbon: #34383b;    /* grid lines */
+  --steel: #54595d;     /* button outlines, dim numbers */
   --paper: #fffcf0;     /* light section */
   --ink: #000310;
   --accent: #ffffff;
@@ -65,11 +65,11 @@
 }
 
 /* Project colours: for the project itself, its row in the overview, and (via main.js, data-project on <html>)
-   the nav, scroll progress and lightbox. All are at least 4.5:1 on black, because small text uses them. */
+   the nav, scroll progress and lightbox. All are at least 4.5:1 on --void, because small text uses them. */
 [data-project="p-redbull"], #p-redbull, a[href="#p-redbull"] { --accent: #4d8dff; }                /* Red Bull blue */
 [data-project="p-niederberger"], #p-niederberger, a[href="#p-niederberger"] { --accent: #cba968; } /* gold of the anniversary design */
 [data-project="p-matchday"], #p-matchday, a[href="#p-matchday"] { --accent: #f2443c; }             /* matchday red */
-[data-project="p-leuchtturm"], #p-leuchtturm, a[href="#p-leuchtturm"] { --accent: #417baa; }       /* night-sea blue */
+[data-project="p-leuchtturm"], #p-leuchtturm, a[href="#p-leuchtturm"] { --accent: #4a88b9; }       /* night-sea blue */
 [data-project="p-foto"], #p-foto, a[href="#p-foto"] { --accent: #789a48; }                         /* green of the fir in the Krampus photo */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -262,7 +262,7 @@ ol, ul { list-style: none; }
   aspect-ratio: 3 / 2;
   height: auto;
   object-fit: cover;
-  background: #0b0b0b;
+  background: #1e2123;
   filter: grayscale(1) contrast(1.05);
   transition: filter .4s var(--ease);
 }
@@ -378,7 +378,7 @@ ol, ul { list-style: none; }
   display: block;
   width: 100%;
   overflow: hidden;
-  background: #0b0b0b;
+  background: #1e2123;
 }
 .tile__media[data-zoom] { cursor: zoom-in; }
 .tile__media img, .tile__media video {
